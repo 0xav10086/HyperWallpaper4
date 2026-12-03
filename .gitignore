@@ -1,0 +1,30 @@
+# Android / Gradle
+**/build/
+.gradle/
+.kotlin/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Module build outputs
+module/classes/
+module/classes.jar
+module/dexout/
+module/apk/
+module/unsigned.apk
+module/aligned.apk
+module/wallpaper4-poc.apk
+module/*.idsig
+module/debug.keystore
+
+# Packages
+*.apk
+*.aab
+
+# Logs / OS files
+*.log
+.DS_Store
+Thumbs.db
