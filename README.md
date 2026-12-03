@@ -286,7 +286,7 @@ adb shell am force-stop com.miui.miwallpaper
 
 ## 致谢
 
-- 感谢 **西宫夏纪** 创作的「琉璃壁纸」。本项目配套 App 的界面布局、裁剪交互和产品思路参考了琉璃壁纸（vivo X Fold3 Pro 专用）。原作者目前没有公开 GitHub 仓库，介绍视频：[BV1m412zgEGW](https://www.bilibili.com/video/BV1m412zgEGW/)。
+- 感谢 **西宫夏纪** 创作的「琉璃壁纸」。本项目配套 App 的界面布局、裁剪交互和产品思路参考了琉璃壁纸（vivo X Fold3 Pro 专用）。原作者暂未找到公开 GitHub 仓库，介绍视频：[BV1m412zgEGW](https://www.bilibili.com/video/BV1m412zgEGW/)。
 - 感谢 Vector / libxposed、KernelSU 以及 Jetpack Compose 等开源项目。
 
 ---
