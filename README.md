@@ -101,6 +101,7 @@ HyperWallpaper4/
 │   ├── app/src/main/assets/defaults/   # 首次启动示例图
 │   ├── gradlew
 │   └── settings.gradle.kts
+├── docs/screenshots/             # README 界面截图
 ├── images/                       # 开发用示例图
 ├── build.sh                      # 构建 Xposed 模块
 ├── apply_images.sh               # 命令行推送四张图的备用脚本
