@@ -46,20 +46,33 @@
 
 ## 工作原理
 
-```mermaid
-flowchart TB
-    subgraph App["四壁纸 App"]
-        A1[选择图片] --> A2[裁剪 / 旋转 / 缩放]
-        A2 --> A3["渲染 JPEG<br/>内屏 1916×2160<br/>外屏 1080×2520"]
-    end
+整体流程：
 
-    A3 -->|Root 写入| B["/data/system/theme_magic/users/0/wallpaper/image/<br/>wallpaper4_inner_home.jpg<br/>wallpaper4_inner_lock.jpg<br/>wallpaper4_outer_home.jpg<br/>wallpaper4_outer_lock.jpg"]
-
-    B --> C[MIUI 壁纸服务]
-    D[Vector + Xposed 模块] -->|Hook getBitmap| C
-    C --> E[内屏锁屏 / 桌面]
-    C --> F[外屏锁屏 / 桌面]
+```text
+四壁纸 App：选图 → 裁剪 / 旋转 / 缩放 → 生成目标尺寸 JPEG
+        │
+        │ root 写入
+        ▼
+系统目录 /data/system/theme_magic/users/0/wallpaper/image/
+  wallpaper4_inner_home.jpg
+  wallpaper4_inner_lock.jpg
+  wallpaper4_outer_home.jpg
+  wallpaper4_outer_lock.jpg
+        │
+        │ 读取
+        ▼
+MIUI 壁纸服务 getBitmap() ───── Hook ───── Vector + Xposed 模块
+        │
+        ▼
+四个槽位：内屏锁屏 / 内屏桌面 / 外屏锁屏 / 外屏桌面
 ```
+
+具体步骤：
+
+1. App 将选中的图片裁剪、旋转并渲染成内屏 `1916×2160` 或外屏 `1080×2520` 的 JPEG。
+2. App 通过 root 把四张图写入系统目录，并设置 `system:system 644`。
+3. App 执行 `am force-stop com.miui.miwallpaper`，让壁纸服务重新加载。
+4. 模块 Hook `getBitmap()`，根据当前渲染 Surface 的宽度和调用场景返回对应文件；文件缺失时调用原方法回退。
 
 模块 Hook 的两个方法：
 
@@ -268,6 +281,13 @@ adb shell am force-stop com.miui.miwallpaper
 - 每个槽位只保存 **一张图片**，暂无多图轮换、预设组合、自动切换和锁屏手势。
 - 目标分辨率固定为内屏 1916 × 2160、外屏 1080 × 2520。
 - 首次启动内置的示例图片仅用于演示，版权归原作者所有；如需公开分发请替换为自己的图片。
+
+---
+
+## 致谢
+
+- 感谢 **西宫夏纪** 创作的「琉璃壁纸」。本项目配套 App 的界面布局、裁剪交互和产品思路参考了琉璃壁纸（vivo X Fold3 Pro 专用）。原作者目前没有公开 GitHub 仓库，介绍视频：[BV1m412zgEGW](https://www.bilibili.com/video/BV1m412zgEGW/)。
+- 感谢 Vector / libxposed、KernelSU 以及 Jetpack Compose 等开源项目。
 
 ---
 
